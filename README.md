@@ -192,12 +192,8 @@ Full request and response details: [docs/api-reference.md](docs/api-reference.md
 
 Work was tracked in Azure DevOps Boards. Each commit references its work item with `AB#<id>`, for example `AB#6` for the validation Logic App.
 
-## Limitations and future work
-
-- One partition key holds all records. That's fine at this scale, but a large tenant would partition by system or access type.
-- `validate` reads every record. Very large tables would need paging or a filtered query.
-- Future: Microsoft Entra ID (OAuth) instead of API keys, automatic revocation through Microsoft Graph, and an alert rule on Logic App failures.
-
+- DevOps project: https://dev.azure.com/iorfinot/Access-Review-Tracker-Final
+- DevOps dashboard: https://dev.azure.com/iorfinot/Access-Review-Tracker-Final/_dashboards/dashboard/24ee56b5-eec2-45b1-afe0-03917958d2f4
 ## Author
 
 **Ty Iorfino**, Sacred Heart University
