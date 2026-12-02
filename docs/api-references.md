@@ -181,6 +181,7 @@ Replaces the **whole** record with the body. The body must pass the same validat
 | 400 | Any validation error in the table above |
 | 401 | Missing or invalid API key |
 | 404 | `{"error": "Access review with ID <id> not found"}` (checked before the body) |
+| 409 | A record with that id already exists ("Item already exists.") |
 
 ## 5. Delete an access review
 
@@ -283,4 +284,6 @@ Every error returns JSON with a single `error` field:
 | 400 | Invalid body (see Validation errors) |
 | 401 | Missing or wrong `x-api-key`, or missing or wrong `x-admin-key` on purge |
 | 404 | No record with that id |
+| 409 | Create collides with an existing record |
 | 500 | Unexpected error, for example Key Vault or Table Storage unreachable. Body is `{"error": "Internal Server Error"}`; details are in Application Insights. |
+
