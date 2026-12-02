@@ -126,9 +126,10 @@ Copy `local.settings.example.json` to `local.settings.json` (git-ignored) and fi
   "Values": {
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     "FUNCTIONS_WORKER_RUNTIME": "python",
-    "STORAGE_TABLE_ENDPOINT": "https://<storage-account>.table.core.windows.net",
+    "STORAGE_TABLE_ENDPOINT": "http://127.0.0.1:10002/devstoreaccount1",
     "TABLE_NAME": "accessreviews",
-    "KEY_VAULT_URL": "https://<key-vault-name>.vault.azure.net/"
+    "KEY_VAULT_URL": "https://<key-vault-name>.vault.azure.net/",
+    "AZURITE_ACCOUNT_KEY": "<Azurite well-known account key from the Azurite docs>"
   }
 }
 ```
