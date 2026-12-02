@@ -4,7 +4,7 @@ A cloud-native REST API, built with Python on **Azure Functions**, that tracks w
 
 > Built for CS432 / CY-421 Cloud Computing (Final Project), Sacred Heart University. This version extends the midterm API.
 
-📄 **Full documentation** (API reference, Azure deployment and test evidence): [Cloud Computing Final - API - Ty Iorfino.pdf](https://github.com/Tvin405/Access-Review-Delegation-Tracker-API/blob/main/docs/Cloud%20Computing%20Final%20-%20API%20-%20Ty%20Iorfino.docx)
+📄 **Full documentation** (API reference, Azure deployment and test evidence): [Cloud Computing Final - API - Ty Iorfino.pdf](https://github.com/Tvin405/Access-Review-Delegation-Tracker-API/blob/main/docs/Cloud%20Computing%20Final%20-%20API%20-%20Ty%20Iorfino(1).pdf)
 
 ---
 
