@@ -2,20 +2,16 @@ import functools
 import json
 import logging
 import os
-import time
 import uuid
 from datetime import date, datetime, timezone
 
 import azure.functions as func
-from azure.core.exceptions import ResourceNotFoundError
+from azure.core.credentials import AzureNamedKeyCredential
+from azure.core.exceptions import ResourceExistsError, ResourceNotFoundError
 from azure.data.tables import TableServiceClient, UpdateMode
 from azure.identity import DefaultAzureCredential
 from azure.keyvault.secrets import SecretClient
 
-#app = func.FunctionApp()
-#if os.environ.get("APPLICATIONINSIGHTS_CONNECTION_STRING"):
-    #from azure.monitor.opentelemetry import configure_azure_monitor
-    #configure_azure_monitor(enable_live_metrics=True)
 
 app = func.FunctionApp()
 
@@ -38,10 +34,14 @@ _table_client = None
 def table():
     global _table_client
     if _table_client is None:
-        service = TableServiceClient(
-            endpoint=os.environ.get("STORAGE_TABLE_ENDPOINT"),
-            credential=DefaultAzureCredential(),
-        )
+        endpoint = os.environ.get("STORAGE_TABLE_ENDPOINT")
+        if "127.0.0.1" in endpoint:
+            # Use Azurite emulator credentials when running locally
+            credential = AzureNamedKeyCredential("devstoreaccount1", os.environ["AZURITE_ACCOUNT_KEY"])
+        else:
+            # Use Azure credentials (managed identity) in production
+            credential = DefaultAzureCredential()
+        service = TableServiceClient(endpoint=endpoint, credential=credential)
         _table_client = service.create_table_if_not_exists(TABLE_NAME)
     return _table_client
 
@@ -87,7 +87,8 @@ class AuthError(Exception):
     pass
 class NotFoundError(Exception):
     pass
-
+class ConflictError(Exception):
+    pass
 def handle_exceptions(handler):
     @functools.wraps(handler)
     def wrapper(*args, **kwargs):
@@ -103,6 +104,12 @@ def handle_exceptions(handler):
             return func.HttpResponse(
                 json.dumps({"error": str(exc)}),
                 status_code=404,
+                mimetype="application/json"
+            )
+        except ConflictError as exc:
+            return func.HttpResponse(
+                json.dumps({"error": str(exc)}),
+                status_code=409,
                 mimetype="application/json"
             )
         except ValueError as exc:
@@ -169,7 +176,10 @@ def create_access_review(req: func.HttpRequest) -> func.HttpResponse:
     validate_fields(body)
     group_id = str(uuid.uuid4())
     body["id"] = group_id
-    table().create_entity({"PartitionKey": PARTITION_KEY, "RowKey": group_id, **body})
+    try:
+        table().create_entity({"PartitionKey": PARTITION_KEY, "RowKey": group_id, **body})
+    except ResourceExistsError:
+        raise ConflictError("Item already exists.")
     return func.HttpResponse(
         json.dumps(body),
         status_code=201,
