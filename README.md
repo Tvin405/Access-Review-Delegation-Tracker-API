@@ -141,8 +141,7 @@ az login
 func start
 ```
 
-The API runs at `http://localhost:7071/api`. Records are written to the real Azure table, so local and Azure share the same data.
-
+The API runs at `http://localhost:7071/api`. Locally, records are written to the Azurite emulator; in Azure, the Function App uses the real table with managed identity.
 ---
 
 ## Deploy to Azure
